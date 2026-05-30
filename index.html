@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚙</span>
+        <span class="logo-text">DevOps <strong>Dashboard</strong></span>
+      </div>
+      <div class="header-right">
+        <span class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking...</span>
+        </span>
+        <span class="clock" id="liveClock"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero Banner ────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">Application Running Successfully</h1>
+      <p class="hero-subtitle">End-to-End CI/CD Pipeline · Docker · Jenkins · Kubernetes</p>
+      <div class="hero-tags">
+        <span class="tag tag-green">● Live</span>
+        <span class="tag tag-blue">Docker</span>
+        <span class="tag tag-purple">Kubernetes</span>
+        <span class="tag tag-orange">Jenkins</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Main Grid ──────────────────────────────────────────────── -->
+  <main class="main-grid">
+
+    <!-- Build Information -->
+    <section class="card" id="buildCard">
+      <div class="card-header">
+        <span class="card-icon">🔨</span>
+        <h2>Build Information</h2>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><span class="label">App Name</span>     <span class="value" id="appName">—</span></div>
+        <div class="info-row"><span class="label">Version</span>      <span class="value badge badge-blue" id="version">—</span></div>
+        <div class="info-row"><span class="label">Build #</span>      <span class="value badge badge-green" id="buildNumber">—</span></div>
+        <div class="info-row"><span class="label">Git Branch</span>   <span class="value mono" id="gitBranch">—</span></div>
+        <div class="info-row"><span class="label">Git Commit</span>   <span class="value mono" id="gitCommit">—</span></div>
+        <div class="info-row"><span class="label">Build Date</span>   <span class="value" id="buildDate">—</span></div>
+        <div class="info-row"><span class="label">Deployed By</span>  <span class="value" id="deployedBy">—</span></div>
+      </div>
+    </section>
+
+    <!-- Deployment Information -->
+    <section class="card" id="deployCard">
+      <div class="card-header">
+        <span class="card-icon">🚀</span>
+        <h2>Deployment Information</h2>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><span class="label">Status</span>       <span class="value badge badge-green" id="deployStatus">—</span></div>
+        <div class="info-row"><span class="label">Environment</span>  <span class="value badge badge-purple" id="environment">—</span></div>
+        <div class="info-row"><span class="label">Replicas</span>     <span class="value" id="replicas">—</span></div>
+        <div class="info-row"><span class="label">Docker Image</span> <span class="value mono" id="dockerImage">—</span></div>
+        <div class="info-row"><span class="label">Last Deploy</span>  <span class="value" id="lastDeploy">—</span></div>
+        <div class="info-row"><span class="label">Deploy Status</span><span class="value badge badge-green" id="deploymentStatus">—</span></div>
+      </div>
+    </section>
+
+    <!-- Kubernetes Information -->
+    <section class="card" id="k8sCard">
+      <div class="card-header">
+        <span class="card-icon">☸</span>
+        <h2>Kubernetes Information</h2>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><span class="label">Namespace</span>    <span class="value mono" id="namespace">—</span></div>
+        <div class="info-row"><span class="label">Deployment</span>   <span class="value mono" id="deploymentName">—</span></div>
+        <div class="info-row"><span class="label">Pod Hostname</span> <span class="value mono" id="hostname">—</span></div>
+        <div class="info-row"><span class="label">Platform</span>     <span class="value" id="platform">—</span></div>
+        <div class="info-row"><span class="label">Architecture</span> <span class="value" id="arch">—</span></div>
+        <div class="info-row"><span class="label">Node Version</span> <span class="value mono" id="nodeVersion">—</span></div>
+      </div>
+    </section>
+
+    <!-- Container Information -->
+    <section class="card" id="containerCard">
+      <div class="card-header">
+        <span class="card-icon">🐳</span>
+        <h2>Container Information</h2>
+      </div>
+      <div class="card-body">
+        <div class="info-row"><span class="label">Hostname</span>     <span class="value mono" id="containerHostname">—</span></div>
+        <div class="info-row"><span class="label">Uptime</span>       <span class="value" id="uptime">—</span></div>
+        <div class="info-row"><span class="label">CPU Cores</span>    <span class="value" id="cpuCount">—</span></div>
+        <div class="info-row"><span class="label">Heap Used</span>    <span class="value" id="heapUsed">—</span></div>
+        <div class="info-row"><span class="label">Heap Total</span>   <span class="value" id="heapTotal">—</span></div>
+        <div class="info-row"><span class="label">RSS Memory</span>   <span class="value" id="rss">—</span></div>
+      </div>
+    </section>
+
+    <!-- API Endpoints -->
+    <section class="card card-wide" id="apiCard">
+      <div class="card-header">
+        <span class="card-icon">🔌</span>
+        <h2>API Endpoints</h2>
+      </div>
+      <div class="api-grid">
+        <div class="api-item" onclick="testEndpoint('/')">
+          <span class="method get">GET</span>
+          <span class="endpoint">/</span>
+          <span class="api-desc">Dashboard root</span>
+          <span class="api-status" id="api-root">—</span>
+        </div>
+        <div class="api-item" onclick="testEndpoint('/health')">
+          <span class="method get">GET</span>
+          <span class="endpoint">/health</span>
+          <span class="api-desc">Health check</span>
+          <span class="api-status" id="api-health">—</span>
+        </div>
+        <div class="api-item" onclick="testEndpoint('/api/info')">
+          <span class="method get">GET</span>
+          <span class="endpoint">/api/info</span>
+          <span class="api-desc">Full app info</span>
+          <span class="api-status" id="api-info">—</span>
+        </div>
+        <div class="api-item" onclick="testEndpoint('/api/version')">
+          <span class="method get">GET</span>
+          <span class="endpoint">/api/version</span>
+          <span class="api-desc">Version details</span>
+          <span class="api-status" id="api-version">—</span>
+        </div>
+        <div class="api-item" onclick="testEndpoint('/api/metrics')">
+          <span class="method get">GET</span>
+          <span class="endpoint">/api/metrics</span>
+          <span class="api-desc">Runtime metrics</span>
+          <span class="api-status" id="api-metrics">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CI/CD Pipeline Visualization -->
+    <section class="card card-wide" id="pipelineCard">
+      <div class="card-header">
+        <span class="card-icon">🔄</span>
+        <h2>CI/CD Pipeline</h2>
+      </div>
+      <div class="pipeline">
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Checkout</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Install Deps</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Run Tests</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Build App</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Docker Build</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Push Image</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">K8s Deploy</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step done">
+          <div class="step-icon">✓</div>
+          <div class="step-label">Verify</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>DevOps Dashboard · Built with Node.js · Docker · Jenkins · Kubernetes</p>
+    <p class="footer-sub">Auto-refreshes every 30 seconds · Click any API endpoint to test it</p>
+  </footer>
+
+  <!-- ── Response Modal ─────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span id="modalTitle">API Response</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <pre class="modal-body" id="modalBody"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
