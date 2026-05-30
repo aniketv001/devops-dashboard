@@ -1,0 +1,55 @@
+# ═══════════════════════════════════════════════════════════════
+# Jenkins CI/CD Server — Docker Compose
+# Usage:
+#   docker compose -f docker-compose.jenkins.yml up -d
+#   docker compose -f docker-compose.jenkins.yml logs -f jenkins
+#   docker compose -f docker-compose.jenkins.yml down
+#
+# After starting:
+#   1. Open http://localhost:8080
+#   2. Get initial password:
+#      docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+#   3. Install suggested plugins
+#   4. Create admin user
+# ═══════════════════════════════════════════════════════════════
+
+version: "3.9"
+
+services:
+
+  # ── Jenkins ─────────────────────────────────────────────────
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17
+    container_name: jenkins
+    restart: unless-stopped
+    privileged: true
+    user: root
+    ports:
+      - "8080:8080"     # Jenkins web UI
+      - "50000:50000"   # Jenkins agent port
+    volumes:
+      # Persist Jenkins data across container restarts
+      - jenkins-data:/var/jenkins_home
+      # Mount Docker socket so Jenkins can run Docker commands
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Mount kubectl binary (if available on host)
+      # - /usr/local/bin/kubectl:/usr/local/bin/kubectl
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Xmx1g"
+      JENKINS_OPTS: "--httpPort=8080"
+    networks:
+      - jenkins-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  jenkins-data:
+    driver: local
+
+networks:
+  jenkins-net:
+    driver: bridge

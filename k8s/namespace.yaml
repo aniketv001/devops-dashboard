@@ -1,0 +1,13 @@
+---
+# ═══════════════════════════════════════════════════════════════
+# Kubernetes Namespace — devops
+# ═══════════════════════════════════════════════════════════════
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops
+  labels:
+    name: devops
+    environment: production
+    managed-by: jenkins
+    project: devops-dashboard

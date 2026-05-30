@@ -1,0 +1,55 @@
+# ═══════════════════════════════════════════════════════════════
+# DevOps Dashboard — Docker Compose (Local Development)
+# Usage:
+#   docker compose up -d          # start
+#   docker compose logs -f        # follow logs
+#   docker compose down           # stop
+#   docker compose down -v        # stop + remove volumes
+# ═══════════════════════════════════════════════════════════════
+
+version: "3.9"
+
+services:
+
+  # ── Application ─────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        APP_VERSION: "1.0.0"
+        BUILD_NUMBER: "local"
+        GIT_COMMIT: "dev"
+        GIT_BRANCH: "main"
+        BUILD_DATE: "2024-01-01T00:00:00Z"
+    image: devops-dashboard:local
+    container_name: devops-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      HOST: 0.0.0.0
+      APP_NAME: "DevOps Dashboard"
+      APP_VERSION: "1.0.0"
+      BUILD_NUMBER: "local"
+      GIT_BRANCH: "main"
+      GIT_COMMIT: "dev"
+      DEPLOYED_BY: "docker-compose"
+      K8S_NAMESPACE: "local"
+      DEPLOYMENT_NAME: "devops-dashboard"
+      REPLICAS: "1"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - devops-net
+
+networks:
+  devops-net:
+    driver: bridge

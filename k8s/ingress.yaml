@@ -1,0 +1,34 @@
+---
+# ═══════════════════════════════════════════════════════════════
+# Kubernetes Ingress — DevOps Dashboard
+# Requires: minikube addons enable ingress
+# ═══════════════════════════════════════════════════════════════
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devops-dashboard
+  namespace: devops
+  labels:
+    app: devops-dashboard
+    component: ingress
+    managed-by: jenkins
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target:        /
+    nginx.ingress.kubernetes.io/proxy-body-size:       "10m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
+    nginx.ingress.kubernetes.io/proxy-read-timeout:    "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout:    "60"
+    nginx.ingress.kubernetes.io/ssl-redirect:          "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: devops-dashboard.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: devops-dashboard
+                port:
+                  number: 80
