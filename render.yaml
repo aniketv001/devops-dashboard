@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: devops-dashboard
+    env: docker
+    plan: free
+    region: oregon # or whichever default region you prefer
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
